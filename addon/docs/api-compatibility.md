@@ -296,3 +296,5 @@ Fehlende Funktionen → „Keine Gruppe gefunden“, kein Fehler. Skillungen sin
 | Ereignisse `GUILDBANKFRAME_OPENED`, `GUILDBANKFRAME_CLOSED`, `GUILDBANKBAGSLOTS_CHANGED` | Gildenbank lesen |
 | `GetNumGuildBankTabs`, `GetGuildBankTabInfo`, `QueryGuildBankTab`, `GetGuildBankItemInfo`, `GetGuildBankItemLink`, `GetCurrentGuildBankTab`, `GetGuildBankMoney` | Fächer abfragen/lesen (98 Plätze je Fach) |
 Alle Aufrufe über `ns.call` (pcall); fehlende Funktionen → leerer Reiter, kein Fehler.
+
+> Seit Addon 0.31.0 gibt es keine Weltkarten-Markierungen und keine Weltkarten-Prüfung in `/gh probe` mehr; die Abschnitte zu `WorldMapFrame` oben sind historisch.

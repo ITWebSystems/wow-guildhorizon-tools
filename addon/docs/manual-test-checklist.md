@@ -116,5 +116,7 @@ Status: **offen** – das Addon ist nur mit Mocks getestet. Ergebnisse mit Datum
 | 94 | Gildenbank öffnen und ein paar Sekunden warten (Titel zeigt „liest Fach x von y“), schließen; `/gh bank gilde` fern vom Tresor | Alle für dich sichtbaren Fächer sind da, Gildengold stimmt; unsichtbare Fächer fehlen. **NOT VERIFIED** (`QueryGuildBankTab`, `GetGuildBankItemLink`, `GUILDBANKBAGSLOTS_CHANGED`) |
 | 95 | Allein: Reiter „Würfel“ öffnen; dann einer Gruppe beitreten; dann Instanz betreten, verlassen, Gruppe verlassen | Ohne Gruppe „Kein aktiver Verlauf“ + Knopf „Veralteten Verlauf anzeigen“; Gruppenbeitritt und Instanzeintritt starten je eine neue Sitzung (Aufklappliste, Name der Instanz); Würfe landen in der aktiven Sitzung; nach Gruppe verlassen wieder ausgeblendet. **NOT VERIFIED** (`IsInGroup`, `IsInInstance`, `GROUP_*`) |
 
+> Seit Addon 0.31.0 entfallen alle Tests zur Weltkarte (Probe „Weltkarte“, Punkte auf der Karte).
+
 ## Rückmeldung
 Bitte die Ausgabe von `/gh probe`, die Ergebnisse von 4/5 und die Datei (Namen/Notizen gerne anonymisiert) als `tests/fixtures/real-*.lua` (wird nicht committet, `.gitignore`) bereitstellen – damit werden Parser, Vertrag und die Tabelle „geprüft“ abgeglichen.

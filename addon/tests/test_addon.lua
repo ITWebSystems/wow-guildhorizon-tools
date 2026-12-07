@@ -303,8 +303,6 @@ do
   p = all_print(env)
   check(p:find("API%-Pruefung") and p:find("Events registriert"), "probe gibt Pruefbericht aus")
   check(env.GuildHorizonDB.meta.api_present["C_Map.GetBestMapForUnit"] == true, "probe speichert Ja/Nein")
-  check(type(env.GuildHorizonDB.meta.map_present) == "table" and env.GuildHorizonDB.meta.map_present["WorldMapFrame"] == false, "probe: Weltkarte im Mock nicht vorhanden")
-  check(all_print(env):find("Weltkarte: 0 von 11"), "probe meldet Weltkarten-Pruefung")
   -- scan ohne Event: Fallback nach 8 s
   local env2, ns2 = fresh()
   H.fire(env2, "ADDON_LOADED", "GuildHorizon"); H.fire(env2, "PLAYER_LOGIN")
@@ -2023,50 +2021,19 @@ do
   check(ns.state.lastError == nil, "Mitglieder ohne Addon-Fehler")
 end
 
--- 0.12.0: Mitglieder auf der Weltkarte
+-- 0.31.0: Weltkarten-Markierungen entfernt, Koordinaten der Mitglieder bleiben
 do
   local env, ns = fresh()
   H.login(env, ns)
-  local MP, Mm = ns.MapPins, ns.Members
-  eq(MP.Setup(), false, "ohne WorldMapFrame: Setup meldet false, kein Fehler")
-  local canvas = env.CreateFrame("Frame"); canvas.GetWidth = function() return 1000 end; canvas.GetHeight = function() return 500 end
-  local cur = 1443
-  env.WorldMapFrame = { GetCanvas = function() return canvas end, GetMapID = function() return cur end, ScrollContainer = { GetCanvasScale = function() return 2 end } }
-  check(MP.Setup(), "mit WorldMapFrame eingerichtet")
-  local now = ns.now()
-  Mm.seen.Arthas = { ver = "0.12.0", level = 60, map = 1443, x = 0.25, y = 0.5, at = now }
-  Mm.seen.Alt = { ver = "0.12.0", level = 10, map = 1443, x = 0.9, y = 0.9, at = now - 5000 }   -- zu alt
-  Mm.seen.Jaina = { ver = "0.12.0", level = 40, at = now }                                          -- keine Position geteilt
-  local list = MP.PinsFor(1443)
-  eq(#list, 1, "nur frische Position mit Freigabe"); eq(list[1].name, "Arthas", "Arthas"); eq(list[1].x, 0.25, "x unveraendert auf derselben Karte")
-  local c = MP.state.container
-  c.scripts.OnUpdate(c, 1)
-  local pin = MP.state.pins[1]
-  check(pin and pin.shown, "Markierung sichtbar"); eq(MP.state.shown, 1, "eine Markierung")
-  local pt = pin.points[#pin.points]
-  eq(pt[1], "CENTER", "zentriert"); eq(pt[3], "TOPLEFT", "relativ zur Kartenflaeche")
-  eq(pt[4], 0.25 * 1000 / 0.5, "x in Kartenflaechen-Einheiten, gegen Zoom 2 ausgeglichen"); eq(pt[5], -0.5 * 500 / 0.5, "y nach unten")
-  -- Umrechnung auf eine andere Karte (Kontinent)
-  env.C_Map.GetWorldPosFromMapPos = function(map, v) return 1, { wx = v.x, wy = v.y } end
-  env.C_Map.GetMapPosFromWorldPos = function(cont, w, to) return to, { x = w.wx * 0.5, y = w.wy * 0.5 } end
-  cur = 1414
-  local l2 = MP.PinsFor(1414); eq(#l2, 1, "Umrechnung auf Kontinentkarte"); eq(l2[1].x, 0.125, "x umgerechnet")
-  env.C_Map.GetMapPosFromWorldPos = function(cont, w, to) return to, { x = 5, y = 5 } end
-  eq(#MP.PinsFor(1414), 0, "Ergebnis ausserhalb der Karte wird verworfen")
-  env.C_Map.GetWorldPosFromMapPos = function() error("kaputt") end
-  eq(#MP.PinsFor(1414), 0, "Fehler der Umrechnung: keine Markierung, kein Absturz")
-  -- Ausschalten
-  env.GuildHorizonDB.settings.map_pins = false; c.scripts.OnUpdate(c, 1)
-  check(not pin.shown, "Schalter aus: Markierungen weg"); eq(#MP.state.pins >= 1, true, "Pool bleibt")
+  eq(ns.MapPins, nil, "keine Weltkarten-Markierungen mehr")
+  ns.Members.seen.Arthas = { ver = "0.31.0", level = 60, map = 1443, x = 0.25, y = 0.5, at = ns.now() }
+  eq(ns.Members.seen.Arthas.x, 0.25, "Koordinaten der Mitglieder bleiben erhalten")
   env.GuildHorizonDB.settings.map_pins = true
-  cur = 1443; c.scripts.OnUpdate(c, 1); check(pin.shown, "wieder an")
-  -- Tooltip
-  pin.scripts.OnEnter(pin); local lines = rawget(env.GameTooltip, "lines"); check(lines and lines[1] == "Arthas", "Tooltip nennt den Namen")
-  -- Schalter im Reiter Mitglieder
+  env.GuildHorizonDB.meta = env.GuildHorizonDB.meta or {}; env.GuildHorizonDB.meta.map_present = {}
+  local env2, ns2 = fresh(nil, env.GuildHorizonDB); H.login(env2, ns2)
+  eq(env2.GuildHorizonDB.settings.map_pins, nil, "alter Schalter map_pins wird entfernt"); eq(env2.GuildHorizonDB.meta and env2.GuildHorizonDB.meta.map_present, nil, "alte Kartenprobe entfernt")
   env.SlashCmdList.GUILDHORIZON("show"); ns.UI.SelectTab(7)
-  check(ns.UI.w.members.mapSwitch ~= nil, "Schalter Weltkarte im Reiter Mitglieder")
-  ns.UI.w.members.mapSwitch:Click(); eq(env.GuildHorizonDB.settings.map_pins, false, "Schalter schaltet aus")
-  check(ns.state.lastError == nil and MP.state.lastError == nil, "Weltkarte ohne Addon-Fehler")
+  eq(ns.UI.w.members.mapSwitch, nil, "kein Weltkarten-Schalter im Reiter Mitglieder")
 end
 
 -- 0.20.0: Beute-Hinweis (LootWonAlertFrame) im Addon-Stil und verschiebbar
