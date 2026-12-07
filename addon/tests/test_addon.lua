@@ -1,4 +1,4 @@
--- Ausfuehren (aus dem Repo-Root):  lua5.1 tests/test_addon.lua   (auch luajit / lua5.4 moeglich)
+-- Ausfuehren: ./run-tests.sh addon (Tools-Repo); direkt: im Ordner ../_stage (siehe stage.sh) lua5.1 ../wow-guildhorizon-tools/addon/tests/test_addon.lua
 -- Mock-Tests des Addons. KEIN Ersatz fuer In-Game-Tests (siehe docs/manual-test-checklist.md).
 local SCRIPT_DIR = (arg and arg[0] or ""):match("^(.*)/[^/]*$") or "."
 package.path = SCRIPT_DIR .. "/?.lua;" .. package.path

@@ -1,12 +1,12 @@
--- Ausfuehren (aus dem Repo-Root):  lua5.1 tests/test_addon.lua
+-- Ausfuehren: ./run-tests.sh (Tools-Repo), das aus dem Staging-Ordner ../_stage startet (siehe stage.sh)
 -- Mock-Tests dieses Zusatz-Addons. Sie laden zusaetzlich das Hauptaddon GuildHorizon (Pflicht-Abhaengigkeit) aus einem Checkout von
--- ITWebSystems/wow-guildhorizon-addon: Pfad per Umgebungsvariable GH_MAIN, sonst ../wow-guildhorizon-addon.
+-- ITWebSystems/wow-guildhorizon-addon: Pfad per Umgebungsvariable GH_MAIN, sonst . (Staging-Ordner, siehe stage.sh).
 -- KEIN Ersatz fuer In-Game-Tests (siehe docs/manual-test-checklist.md).
 local SCRIPT_DIR = (arg and arg[0] or ""):match("^(.*)/[^/]*$") or "."
 package.path = SCRIPT_DIR .. "/?.lua;" .. package.path
 local H = require("harness")
 local MAIN
-for _, c in ipairs({ os.getenv("GH_MAIN") or "", "../wow-guildhorizon-addon" }) do
+for _, c in ipairs({ os.getenv("GH_MAIN") or "", ".", "../_stage" }) do
   if c and c ~= "" then local f = io.open(c .. "/GuildHorizon/GuildHorizon.toc"); if f then f:close(); MAIN = c; break end end
 end
 assert(MAIN, "Hauptaddon nicht gefunden: GH_MAIN=<Pfad zum Checkout von wow-guildhorizon-addon> setzen")

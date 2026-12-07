@@ -11,15 +11,16 @@ Die Addon-Repos selbst enthalten bewusst nur das Addon, damit der automatische P
 
 ## Einrichtung
 
-Alle Repos liegen nebeneinander in einem Ordner:
+Alle Repos liegen nebeneinander in einem Ordner. In den Addon-Repos liegt die `.toc` **direkt an der Wurzel** (Repo = Addon, kein Unterordner), die Tests und Skripte erwarten aber Ordner mit dem Addon-Namen. `stage.sh` legt deshalb neben den Repos den Ordner `_stage/` mit Symlinks an (`GuildHorizon` → `wow-guildhorizon-addon` usw.); alles wird dort gestartet.
 
 ```
 WoW-Guild-Addon/
-├── wow-guildhorizon-addon/
+├── wow-guildhorizon-addon/        (GuildHorizon.toc im Wurzelverzeichnis)
 ├── wow-guildhorizon-raidcoverage/
 ├── wow-guildhorizon-raidguide/
-├── wow-guildhorizon-tools/      ← dieses Repo
-└── assets/                      ← Bildquellen (nicht in Git)
+├── wow-guildhorizon-tools/        ← dieses Repo
+├── _stage/                        ← von stage.sh erzeugt (Symlinks, nicht in Git)
+└── assets/                        ← Bildquellen (nicht in Git)
 ```
 
 ## Tests
@@ -29,20 +30,20 @@ WoW-Guild-Addon/
 ./run-tests.sh raidguide       # nur eins
 ```
 
-Die Skripte laufen **im Ordner des jeweiligen Addon-Repos** (dort liegt der Addon-Ordner, den die Tests laden); der Pfad zum Hauptaddon für die Zusatz-Addons lässt sich mit `GH_MAIN=<Pfad>` überschreiben. Von Hand, z. B.:
+`GH_MAIN=<Ordner mit GuildHorizon/>` überschreibt den Pfad zum Hauptaddon für die Zusatz-Addons. Von Hand (Vorschau, Pillow nötig):
 
 ```bash
-cd ../wow-guildhorizon-addon
+cd "$(./stage.sh)"
 lua5.1 ../wow-guildhorizon-tools/addon/tests/test_addon.lua
 TAB=2 lua5.1 ../wow-guildhorizon-tools/addon/tests/dump_ui.lua > ui.json \
-  && python3 ../wow-guildhorizon-tools/addon/tests/render_ui.py ui.json out.png   # Vorschau (Pillow)
+  && python3 ../wow-guildhorizon-tools/addon/tests/render_ui.py ui.json out.png
 ```
 
 Die Mock-Tests ersetzen **keinen** Test im Spiel. luacheck (`addon/.luacheckrc`) ist nicht installiert und wurde nicht ausgeführt.
 
 ## Hilfsskripte
 
-Ebenfalls aus dem Ordner des Addon-Repos starten (sie schreiben nach `GuildHorizon*/Media/` bzw. `…/Dungeons/`), z. B. `python3 ../wow-guildhorizon-tools/addon/tools/make_bg.py`. Bildquellen werden standardmäßig in `../assets/img/` gesucht.
+Ebenfalls aus `_stage/` starten (sie schreiben nach `GuildHorizon*/Media/` bzw. `…/Dungeons/`), z. B. `python3 ../wow-guildhorizon-tools/addon/tools/make_bg.py`. Bildquellen werden standardmäßig in `../assets/img/` gesucht.
 
 ## Versionierung
 

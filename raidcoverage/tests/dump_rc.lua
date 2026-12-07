@@ -7,7 +7,7 @@ for i, c in ipairs({ "PALADIN", "DRUID", "DRUID", "PRIEST", "MAGE", "WARRIOR", "
   members[#members + 1] = H.roster_row("Spieler" .. i .. " Name", { class = c, level = 60 - i })
 end
 local env = H.new_env({ members = members })
-local ns = H.load_addon(env, os.getenv("GH_MAIN") or "../wow-guildhorizon-addon")
+local ns = H.load_addon(env, os.getenv("GH_MAIN") or ".")
 H.login(env, ns)
 -- Raid-Planer (Zusatz-Addon): Fenster mit Beispielplan; PICKER=1 zeigt zusaetzlich die Auswahl
 local rc = H.load_module(env, ".", "GuildHorizon_RaidCoverage", "GuildHorizonRaidCoverageDB", nil)

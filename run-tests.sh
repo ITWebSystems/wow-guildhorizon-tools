@@ -6,12 +6,14 @@ set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
 LUA="${LUA:-lua5.1}"
+# Die Addon-Repos haben die .toc an der Wurzel; die Tests erwarten Ordner mit dem Addon-Namen -> ../_stage (Symlinks).
+STAGE="$("$HERE/stage.sh")"
 fail=0
 run() {   # run <Kurzname> <Repo-Ordner>
   local name="$1" repo="$ROOT/$2"
   [ -d "$repo" ] || { echo "== $name: $repo fehlt – NICHT AUSGEFÜHRT"; fail=1; return; }
   echo "== $name"
-  ( cd "$repo" && GH_MAIN="${GH_MAIN:-$ROOT/wow-guildhorizon-addon}" "$LUA" "$HERE/$name/tests/test_addon.lua" ) || fail=1
+  ( cd "$STAGE" && GH_MAIN="$STAGE" "$LUA" "$HERE/$name/tests/test_addon.lua" ) || fail=1
 }
 want="${1:-all}"
 [ "$want" = all ] || [ "$want" = addon ]        && run addon wow-guildhorizon-addon

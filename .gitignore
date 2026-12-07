@@ -8,3 +8,4 @@ __pycache__/
 !addon/tests/fixtures/*.json
 *.png
 !addon/docs/**/*.png
+_stage/

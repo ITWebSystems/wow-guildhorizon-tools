@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.1] – 2026-12-07
+### Geändert
+- Die Addon-Repos haben die `.toc` jetzt an der Wurzel (ohne Unterordner). Neu: `stage.sh` erzeugt `../_stage/` mit Symlinks `GuildHorizon*` → Repos; `run-tests.sh` und alle Skripte laufen von dort. Test-Fallback für das Hauptaddon ist der Staging-Ordner.
+
 ## [0.1.0] – 2026-12-07
 ### Hinzugefügt
 - Neues Repo: Mock-Tests, Hilfsskripte und Entwickler-Doku aus den Addon-Repos (`wow-guildhorizon-addon` 0.29.2, `…-raidcoverage` 0.2.0, `…-raidguide` 0.2.2) ausgelagert; die Historie bleibt in den jeweiligen Addon-Repos.
