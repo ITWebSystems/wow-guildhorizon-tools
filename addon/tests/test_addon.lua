@@ -2295,6 +2295,26 @@ do
   check(table.concat(env.printed, "\n"):find("Letzte Blockierung", 1, true), "/gh status nennt die Blockierung")
 end
 
+-- 0.31.1: direkt gelooteter Gegenstand (z. B. Gruen eines Gruppenmitglieds) erzeugt keinen Wuerfel-Ablauf
+do
+  local env, ns = fresh()
+  local green = "|cff1eff00|Hitem:3::::::::30:|h[Gruenes Ding]|h|r"
+  env.C_LootHistory = { GetSortedInfoForDrop = function(e, k) return { itemHyperlink = green, allPassed = false, rollInfos = { { state = 4, playerName = "Bob", isWinner = true } } } end,
+    GetAllEncounterInfos = function() return {} end, GetSortedDropsForEncounter = function() return {} end }
+  H.login(env, ns)
+  local R, Hud = ns.Rolls, ns.Hud
+  local n0, h0 = #R.Items(), #R.History()
+  H.fire(env, "CHAT_MSG_LOOT", "Bob bekommt Beute: " .. green .. ".")
+  eq(#R.Items(), n0, "reine Beute-Meldung legt keine Karte an"); eq(#R.History(), h0, "und keinen Verlaufseintrag")
+  H.fire(env, "LOOT_HISTORY_UPDATE_DROP", 7, 1)
+  eq(#R.Items(), n0, "entschiedener Drop ohne Wurf-Wahl wird ignoriert")
+  -- echter Wurf: Beute-Meldung beendet ihn
+  H.fire(env, "CHAT_MSG_LOOT", "Arthas hat für " .. green .. " Gier ausgewählt.")
+  eq(#R.Items(), n0 + 1, "echter Wurf: Karte")
+  H.fire(env, "CHAT_MSG_LOOT", "Arthas bekommt Beute: " .. green .. ".")
+  local it = R.Items()[#R.Items()]; check(it.done and it.winner == "Arthas", "Beute-Meldung beendet den laufenden Wurf")
+end
+
 -- 0.30.0: Wuerfel-Verlauf in Sitzungen (Instanz / Gruppenbeitritt), Aufklappliste, veralteter Verlauf nur auf Klick
 do
   local env, ns = fresh()

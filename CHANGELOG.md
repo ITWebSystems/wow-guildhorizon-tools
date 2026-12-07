@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.5] – 2026-12-07
+### Hinzugefügt
+- Test: direkt gelooteter Gegenstand erzeugt keinen Würfel-Ablauf (Addon 0.31.1).
+
 ## [0.1.4] – 2026-12-07
 ### Geändert
 - Tests für die Weltkarte entfernt, Test für das Verschwinden der Markierungen ergänzt (Addon 0.31.0); Doku-Hinweise.
