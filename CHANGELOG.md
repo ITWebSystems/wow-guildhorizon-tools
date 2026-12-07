@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.6] – 2026-12-07
+### Hinzugefügt
+- Addon-Tests für die Sortierung der Mitglieder-Liste (0.32.0).
+
 ## [0.1.5] – 2026-12-07
 ### Hinzugefügt
 - Test: direkt gelooteter Gegenstand erzeugt keinen Würfel-Ablauf (Addon 0.31.1).

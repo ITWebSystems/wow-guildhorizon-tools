@@ -2003,6 +2003,12 @@ do
   local byName = {}; for _, r in ipairs(rows) do byName[r.name] = r end
   check(byName.Arthas and byName.Arthas.shared and math.abs(byName.Arthas.x - 0.251) < 1e-6, "Arthas mit Position")
   check(byName.Jaina and byName.Jaina.addon and not byName.Jaina.shared, "Jaina ohne geteilte Position")
+  -- 0.32.0: Sortierung
+  local sl = Mm.Rows("addon", "level"); eq(sl[1].me, true, "Sortierung: ich bleibe oben"); eq(sl[2].name, "Arthas", "Stufe: 60 vor 45"); eq(sl[3].name, "Jaina", "Stufe: Jaina danach")
+  local sn = Mm.Rows("addon", "name"); eq(sn[2].name, "Arthas", "Name: A vor J")
+  local so = Mm.Rows("addon", "online"); check(so[2].online and so[3].online, "gerade gehoerte Nutzer gelten als online")
+  UI.members.sort = "level"; UI.RefreshMembers(); eq(w.members.sortBtn.label:GetText(), "Sortierung: Nach Stufe", "Sortier-Knopf zeigt die Auswahl")
+  UI.members.sort = "online"
   eq(Mm.FormatXY(0.2516, 0.6926), "25,2 / 69,3", "Koordinaten deutsch formatiert")
   eq(env.GuildHorizonDB.members.Arthas.level, 60, "Version/Stufe gemerkt"); eq(env.GuildHorizonDB.members.Arthas.x, nil, "Position wird nicht gespeichert")
   -- Anzeige
