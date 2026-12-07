@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.2] – 2026-12-07
+### Geändert
+- Addon-Test an Addon 0.29.5 angepasst: Kampflog-Ereignis wird nicht mehr registriert; der Kill-Test registriert es von Hand.
+
 ## [0.1.1] – 2026-12-07
 ### Geändert
 - Die Addon-Repos haben die `.toc` jetzt an der Wurzel (ohne Unterordner). Neu: `stage.sh` erzeugt `../_stage/` mit Symlinks `GuildHorizon*` → Repos; `run-tests.sh` und alle Skripte laufen von dort. Test-Fallback für das Hauptaddon ist der Staging-Ordner.
