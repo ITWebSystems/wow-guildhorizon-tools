@@ -1,0 +1,10 @@
+# Changelog
+
+Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
+
+## [0.1.0] – 2026-12-07
+### Hinzugefügt
+- Neues Repo: Mock-Tests, Hilfsskripte und Entwickler-Doku aus den Addon-Repos (`wow-guildhorizon-addon` 0.29.2, `…-raidcoverage` 0.2.0, `…-raidguide` 0.2.2) ausgelagert; die Historie bleibt in den jeweiligen Addon-Repos.
+- `run-tests.sh` führt die Tests aller drei Addons aus.
+### Geändert
+- Test- und Vorschau-Skripte (`dump_*.lua`, `test_addon.lua`) finden ihre Module relativ zum Skript, nicht mehr relativ zum Arbeitsverzeichnis; ausgeführt wird weiter im Ordner des Addon-Repos.

@@ -1,0 +1,10 @@
+*.zip
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+# erzeugte Vorschauen
+*.json
+!addon/tests/fixtures/*.json
+*.png
+!addon/docs/**/*.png
