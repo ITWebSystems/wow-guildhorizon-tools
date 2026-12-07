@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.3] – 2026-12-07
+### Hinzugefügt
+- Tests für Würfel-Sitzungen (Addon 0.30.0), API-Tabelle und manuelle Testliste (Punkt 95) ergänzt.
+
 ## [0.1.2] – 2026-12-07
 ### Geändert
 - Addon-Test an Addon 0.29.5 angepasst: Kampflog-Ereignis wird nicht mehr registriert; der Kill-Test registriert es von Hand.

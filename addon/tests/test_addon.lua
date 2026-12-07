@@ -2328,5 +2328,80 @@ do
   check(table.concat(env.printed, "\n"):find("Letzte Blockierung", 1, true), "/gh status nennt die Blockierung")
 end
 
+-- 0.30.0: Wuerfel-Verlauf in Sitzungen (Instanz / Gruppenbeitritt), Aufklappliste, veralteter Verlauf nur auf Klick
+do
+  local env, ns = fresh()
+  H.login(env, ns)
+  local R, UI = ns.Rolls, ns.UI
+  local grp, inst, iname, iid = false, false, "Onyxias Hort", 249
+  env.IsInGroup = function() return grp end
+  env.IsInInstance = function() return inst, inst and "raid" or "none" end
+  env.GetInstanceInfo = function() return iname, "raid", 1, "40 Spieler", 40, 0, false, iid end
+  local function win(n)
+    local l = "|cffa335ee|Hitem:" .. n .. "::::::::30:|h[Beute" .. n .. "]|h|r"
+    H.fire(env, "CHAT_MSG_LOOT", "Arthas hat für " .. l .. " Bedarf gewählt.")
+    H.fire(env, "CHAT_MSG_LOOT", "Arthas hat " .. l .. " gewonnen.")
+  end
+  local function evt() H.fire(env, "GROUP_ROSTER_UPDATE") end
+  eq(R.CurrentSession(), nil, "ohne Gruppe/Instanz keine aktive Sitzung")
+  local _, _, hidden = UI.RollView(); eq(hidden, true, "ohne Sitzung: Verlauf ausgeblendet")
+  -- Gruppenbeitritt: neue Sitzung
+  grp = true; evt()
+  local s1 = R.CurrentSession(); check(s1 and s1.kind == "group", "Gruppenbeitritt startet Sitzung")
+  win(11); win(12)
+  eq(#R.SessionEntries(s1.id), 2, "Wuerfe landen in der Sitzung")
+  evt(); eq(R.CurrentSession().id, s1.id, "weiteres Gruppenereignis: gleiche Sitzung")
+  -- Instanz betreten: neue Sitzung, Name der Instanz
+  inst = true; H.fire(env, "PLAYER_ENTERING_WORLD")
+  local s2 = R.CurrentSession(); check(s2 and s2.id ~= s1.id and s2.kind == "instance" and s2.label == "Onyxias Hort", "Instanz startet neue Sitzung")
+  check(R.SessionById(s1.id).ended ~= nil, "vorherige Sitzung beendet")
+  win(21)
+  eq(#R.SessionEntries(s2.id), 1, "Wuerfe der Instanz getrennt")
+  H.fire(env, "PLAYER_ENTERING_WORLD"); eq(R.CurrentSession().id, s2.id, "Reload in derselben Instanz: gleiche Sitzung")
+  -- andere Instanz: wieder neu
+  iname, iid = "Geschmolzener Kern", 409; H.fire(env, "ZONE_CHANGED_NEW_AREA")
+  local s3 = R.CurrentSession(); check(s3.id ~= s2.id and s3.label == "Geschmolzener Kern", "andere Instanz: neue Sitzung")
+  -- Instanz verlassen, Gruppe bleibt: Sitzung laeuft weiter
+  inst = false; H.fire(env, "ZONE_CHANGED_NEW_AREA"); eq(R.CurrentSession().id, s3.id, "Instanz verlassen, Gruppe bleibt: Sitzung bleibt")
+  -- Gruppe verlassen: keine aktive Sitzung mehr, Verlauf ausgeblendet
+  grp = false; evt()
+  eq(R.CurrentSession(), nil, "Gruppe verlassen: Sitzung beendet")
+  local h0, _, hid = UI.RollView(); check(hid and #h0 == 0, "ohne aktive Sitzung: nichts angezeigt")
+  UI.SelectTab(3)
+  local w = UI.w
+  check(w.rollEmpty:IsShown() and w.rollEmpty.text:GetText():find("Kein aktiver Verlauf", 1, true), "Hinweis: kein aktiver Verlauf")
+  check(w.rollOld:IsShown(), "Knopf 'Veralteten Verlauf anzeigen' sichtbar")
+  check(not w.rollRows[1].frame:IsShown(), "keine Zeilen ohne Klick")
+  w.rollOld:Click()
+  eq(UI.rsess, s2.id, "Klick zeigt die neueste Sitzung mit Wuerfen")
+  UI.rsess = nil; UI.RefreshRolls()
+  -- Aufklappliste
+  w.rollSess:Click(); check(w.rollMenu:IsShown(), "Aufklappliste offen")
+  local found
+  for _, mb in ipairs(w.rollMenuBtns) do if mb:IsShown() and mb.entry and mb.entry.id == s2.id then found = mb end end
+  check(found ~= nil, "Liste enthaelt die Instanz-Sitzung")
+  found:Click()
+  eq(UI.rsess, s2.id, "Auswahl wechselt die Sitzung"); check(w.rollRows[1].frame:IsShown() and w.rollRows[1].title:GetText():find("Beute21", 1, true), "Zeile der gewaehlten Sitzung")
+  check(not w.rollMenu:IsShown(), "Liste schliesst nach Auswahl")
+  eq(w.rollStats[1]:GetText(), "1", "Kennzahlen nur der gewaehlten Sitzung")
+  -- neue Gruppe: aktive Sitzung zurueck, Auswahl bleibt Auto nach Wahl 'Aktive Sitzung'
+  grp = true; evt(); local s4 = R.CurrentSession(); check(s4 ~= nil, "neue Gruppe: neue Sitzung")
+  UI.rsess = nil; UI.RefreshRolls(); check(w.rollEmpty:IsShown() and w.rollEmpty.text:GetText():find("noch nicht gewürfelt", 1, true), "aktive Sitzung ohne Wuerfe: Hinweis")
+  -- Begrenzung auf 5 Sitzungen, aeltere Wuerfe fallen weg
+  for i = 1, 6 do grp = false; evt(); grp = true; evt(); win(100 + i) end
+  eq(#R.Sessions(), R.MAX_SESSIONS, "hoechstens " .. R.MAX_SESSIONS .. " Sitzungen")
+  eq(#R.SessionEntries(s1.id), 0, "Wuerfe verworfener Sitzungen entfernt"); check(R.SessionById(s1.id) == nil, "alte Sitzung entfernt")
+  -- Altbestand ohne Sitzung: 'Aelterer Verlauf'
+  table.insert(env.GuildHorizonDB.roll_history, 1, { at = 1, done = 2, key = "Alt", link = "|cffa335ee|Hitem:7::::::::30:|h[Alt]|h|r", players = {}, order = {}, winner = "X" })
+  eq(R.LegacyCount(), 1, "Altbestand erkannt"); UI.rsess = 0; UI.RefreshRolls()
+  check(w.rollRows[1].frame:IsShown() and w.rollRows[1].title:GetText():find("Alt", 1, true), "Aelterer Verlauf anzeigbar")
+  -- Loeschen
+  UI.rsess = nil; w.btnClearRolls:Click(); w.btnClearRolls:Click()
+  eq(#R.History(), 0, "Loeschen leert alle Wuerfe"); check(R.CurrentSession() ~= nil, "aktive Sitzung bleibt bestehen")
+  -- ohne Gruppen-API: nichts wird beendet
+  env.IsInGroup = nil; env.GetNumGroupMembers = nil
+  local cs = R.CurrentSession().id; evt(); eq(R.CurrentSession().id, cs, "Gruppenstatus unbekannt: Sitzung bleibt")
+end
+
 print(string.format("%d Pruefungen, %d fehlgeschlagen (%s)", total, failures, _VERSION))
 os.exit(failures == 0 and 0 or 1)

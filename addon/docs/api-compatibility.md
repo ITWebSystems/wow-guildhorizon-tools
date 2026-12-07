@@ -189,6 +189,7 @@ Probe 2026-11-29: alle 11 Weltkarten-Einträge vorhanden (`WorldMapFrame`=table,
 | --- | --- | --- |
 | `RollOnLoot(rollID, 0 Passen / 1 Bedarf / 2 Gier / 4 Transmog; Entzaubern (3) gibt es im Forever-Client nicht)` | Knopfklick | unverified |
 | `GetLootRollItemInfo(rollID)` → Symbol, Name, Anzahl, Qualität, BoP, canNeed, canGreed, (8. = canDisenchant, ungenutzt), reasonNeed/Greed, canTransmog (13.) | Karte, erlaubte Wahlen | unverified |
+| `IsInGroup`, `IsInInstance`, `GetInstanceInfo` (8. Rückgabe = instanceID), Fallbacks `GetNumGroupMembers`/`GetNumRaidMembers`/`GetNumPartyMembers`; Ereignisse `GROUP_ROSTER_UPDATE`, `GROUP_JOINED`, `GROUP_LEFT` | Würfel-Sitzungen (neuer Verlauf je Instanz/Gruppe), seit 0.30.0 | unverified |
 | `GetLootRollItemLink`, `GetLootRollTimeLeft` (ms), `C_Loot.GetLootRollDuration`, `GetActiveLootRollIDs` | Link, Restzeit, Wiederaufnahme | unverified |
 | Ereignisse `START_LOOT_ROLL(rollID, ms)`, `CANCEL_LOOT_ROLL`, `CANCEL_ALL_LOOT_ROLLS`, `MAIN_SPEC_NEED_ROLL(rollID, roll, isWinning)` | Wurfverlauf | unverified |
 | `hooksecurefunc("GroupLootContainer_OpenNewFrame")`, `GroupLootContainer_RemoveFrame(GroupLootContainer, frame)`, `GroupLootFrame1-4.rollID` | Blizzard-Rahmen schließen | unverified |
