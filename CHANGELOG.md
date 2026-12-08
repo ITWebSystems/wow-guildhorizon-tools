@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.7] – 2026-12-08
+### Hinzugefügt
+- Addon-Tests: Gildenbank bleibt bei leerer Lesung/unbekanntem Gildennamen erhalten (0.32.1).
+
 ## [0.1.6] – 2026-12-07
 ### Hinzugefügt
 - Addon-Tests für die Sortierung der Mitglieder-Liste (0.32.0).

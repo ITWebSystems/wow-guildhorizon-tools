@@ -2235,6 +2235,20 @@ do
   H.fire(env, "GUILDBANKBAGSLOTS_CHANGED"); H.advance(env, 6)
   check(#queried >= 1, "ohne Oeffnen-Ereignis reicht GUILDBANKBAGSLOTS_CHANGED")
   check(#B.Debug() >= 8 and (B.seen.GUILDBANKBAGSLOTS_CHANGED or 0) >= 1, "Diagnose /gh bankdebug")
+  -- 0.32.1: leere Lesung ueberschreibt gespeicherte Faecher nicht; unbekannter Gildenname zeigt die gespeicherte Bank
+  do
+    local keep = gitems
+    gitems = {}                         -- Client liefert (noch) nichts
+    H.fire(env, "GUILDBANKFRAME_CLOSED"); H.fire(env, "GUILDBANKFRAME_OPENED"); H.advance(env, 1); pcall(B.ReadGuildTab, 1)
+    eq(#B.Items(B.Source("guild"), 1), 1, "einmal leer gelesen: gespeicherter Inhalt bleibt")
+    pcall(B.ReadGuildTab, 1)
+    eq(#B.Items(B.Source("guild"), 1), 0, "zweimal leer gelesen: Fach wirklich leer")
+    gitems = keep; pcall(B.ReadGuildTab, 1); pcall(B.ReadGuildTab, 2)
+    local gi = env.GetGuildInfo
+    env.GetGuildInfo = function() return nil end
+    check(B.Source("guild") ~= nil and #B.Items(B.Source("guild")) == 3, "Gildenname noch unbekannt: gespeicherte Gildenbank bleibt sichtbar")
+    env.GetGuildInfo = gi
+  end
   -- nichts davon im Snapshot
   H.fire(env, "PLAYER_LOGOUT")
   local snap = env.GuildHorizonDB.snapshot
