@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.9] – 2026-12-08
+### Geändert
+- Keine neuen Tests; Bestandstests für Addon 0.32.3 laufen grün.
+
 ## [0.1.8] – 2026-12-08
 ### Hinzugefügt
 - Addon-Test: geheime Chat-Werte werden verworfen (0.32.2).
