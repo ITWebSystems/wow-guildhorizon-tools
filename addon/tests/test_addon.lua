@@ -2410,5 +2410,22 @@ do
   local cs = R.CurrentSession().id; evt(); eq(R.CurrentSession().id, cs, "Gruppenstatus unbekannt: Sitzung bleibt")
 end
 
+-- 0.32.2: geheime Werte (issecretvalue) in Chat-Ereignissen werden verworfen
+do
+  local env, ns = fresh()
+  H.login(env, ns)
+  local secret = {}
+  env.issecretvalue = function(v) return v == secret end
+  local seen = 0
+  local orig = ns.Members and ns.Members.OnAddon
+  ns.Members.OnAddon = function() seen = seen + 1 end
+  H.fire(env, "CHAT_MSG_ADDON", "GHMEM", secret, "GUILD", "Arthas")
+  eq(seen, 0, "geheimer Chat-Wert: Ereignis wird verworfen"); eq(ns.state.secretSkipped, 1, "Zaehler fuer verworfene Ereignisse")
+  H.fire(env, "CHAT_MSG_ADDON", "GHMEM", "M1|x", "GUILD", "Arthas")
+  eq(seen, 1, "normaler Wert wird verarbeitet")
+  ns.Members.OnAddon = orig
+  check(ns.state.lastError == nil, "ohne Addon-Fehler")
+end
+
 print(string.format("%d Pruefungen, %d fehlgeschlagen (%s)", total, failures, _VERSION))
 os.exit(failures == 0 and 0 or 1)
