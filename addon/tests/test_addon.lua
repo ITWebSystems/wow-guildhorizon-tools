@@ -1461,6 +1461,7 @@ do
   last.pills.greed.btn.scripts.OnClick()
   eq(rolled[#rolled][1], 6, "6. Drop ist bedienbar (RollOnLoot mit dessen Wurf-Nr.)"); eq(rolled[#rolled][2], 2, "Gier")
   check(f.fitScale and f.fitScale < 1 and f.fitScale >= Hud.MIN_FIT_SCALE, "hoher Stapel wird verkleinert, damit alle Knoepfe auf den Bildschirm passen")
+  check(type(env.GuildHorizonDB.roll_log) == "table" and #env.GuildHorizonDB.roll_log >= 6, "Wuerfel-Protokoll (roll_log) mit Start-/Klick-Zeilen")
   check((f.h or 0) * f.fitScale <= 700 * Hud.FIT_SCREEN + 1, "Stapel passt nach der Verkleinerung auf den Bildschirm")
   check(not f.blocks[1].roster:GetText():find("Arthas"), "ab 4 Karten kompakt: keine Namenslisten")
   -- X: laufender, noch offener Wurf kann nicht weggeklickt werden; nach der Wahl schon

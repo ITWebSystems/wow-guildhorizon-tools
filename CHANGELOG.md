@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.12] – 2026-12-11
+### Hinzugefügt
+- Test: Würfel-Protokoll `roll_log` (Addon 0.33.2).
+
 ## [0.1.11] – 2026-12-11
 ### Geändert
 - Keine Teständerung; Bestandstests für Addon 0.33.1 grün.
