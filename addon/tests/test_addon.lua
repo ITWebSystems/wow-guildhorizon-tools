@@ -1448,7 +1448,7 @@ do
   env.GroupLootContainer_OpenNewFrame = function() end
   env.GroupLootContainer_RemoveFrame = function(_, f) removed[#removed + 1] = f.rollID end
   for i = 1, 4 do env["GroupLootFrame" .. i] = { rollID = i, IsShown = function() return true end } end   -- Blizzard hat nur 4 Rahmen
-  env.UIParent.GetHeight = function() return 700 end
+  env.UIParent.GetHeight = function() return 400 end
   H.login(env, ns)
   local Hud = ns.Hud
   for id = 1, 6 do H.fire(env, "START_LOOT_ROLL", id, 60000) end

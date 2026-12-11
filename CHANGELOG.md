@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.10] – 2026-12-11
+### Geändert
+- Test „hoher Stapel“ an die kompakten Würfel-Karten (Addon 0.33.0) angepasst (Bildschirmhöhe 400).
+
 ## [0.1.9] – 2026-12-08
 ### Geändert
 - Keine neuen Tests; Bestandstests für Addon 0.32.3 laufen grün.
