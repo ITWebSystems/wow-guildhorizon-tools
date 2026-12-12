@@ -2428,5 +2428,23 @@ do
   check(ns.state.lastError == nil, "ohne Addon-Fehler")
 end
 
+do
+  local env, ns = fresh()
+  H.login(env, ns)
+  ns.UI.Ensure()
+  ns.UI.SavePosition()
+  local u = env.GuildHorizonDB.ui
+  check(type(u) == "table" and u.point == "CENTER" and u.x == 12 and u.y == -34, "Fensterposition wird gesichert")
+  env.GuildHorizonDB.ui = { point = "TOPRIGHT", rel = "TOPRIGHT", x = -50, y = -60 }
+  local ok = pcall(ns.UI.RestorePosition)
+  check(ok, "Position wiederherstellen ohne Fehler")
+  env.GuildHorizonDB.ui = { point = 5 }
+  check(pcall(ns.UI.RestorePosition), "kaputte Positionsdaten fuehren nicht zum Fehler")
+  local oh = ns.UI.frame.scripts and ns.UI.frame.scripts.OnHide or (ns.UI.frame.GetScript and ns.UI.frame:GetScript("OnHide"))
+  check(type(oh) == "function", "OnHide-Skript gesetzt")
+  if oh then oh(ns.UI.frame) end
+  check(env.GuildHorizonDB.ui and env.GuildHorizonDB.ui.point == "CENTER", "Schliessen sichert die Position")
+end
+
 print(string.format("%d Pruefungen, %d fehlgeschlagen (%s)", total, failures, _VERSION))
 os.exit(failures == 0 and 0 or 1)
