@@ -1318,7 +1318,9 @@ do
   eq(Hud.FeedScale(), 1.0, "Feed-Groesse Standard 100 %"); eq(Hud.SetFeedScale(5), 1.8, "Feed-Groesse begrenzt")
   Hud.SetFeedScale(1.0)
   -- Verschieben: Zug ueber eine Karte bewegt den ganzen Feed
+  f.blocks[1].frame:SetAlpha(0)   -- Karte war zuvor ausgeblendet (Fade)
   Hud.SetUnlocked(true)
+  eq(f.blocks[1].frame.alpha, 1, "Verschiebe-Vorschau: Karte voll sichtbar")
   local moved = false
   f.StartMoving = function() moved = true end
   f.blocks[1].btn.scripts.OnDragStart(f.blocks[1].btn); check(moved, "Karte zieht den Feed beim Verschieben")
