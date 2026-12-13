@@ -2454,5 +2454,27 @@ do
   check(env.GuildHorizonDB.ui and env.GuildHorizonDB.ui.point == "CENTER", "Schliessen sichert die Position")
 end
 
+do
+  local env, ns = fresh()
+  H.login(env, ns)
+  local played = {}
+  env.PlaySoundFile = function(id, ch) played[#played + 1] = id .. ":" .. tostring(ch) end
+  local Hud, R = ns.Hud, ns.Rolls
+  local it = { players = {}, order = {}, test = true }
+  Hud.Sound(); eq(played[1], "558132:Master", "Erfolgs-Sound ueber PlaySoundFile")
+  played = {}
+  Hud.RollSound(it, 1); check(#played == 1 and (played[1]:find("^568873:") or played[1]:find("^560229:") or played[1]:find("^568302:")), "1: einer der drei Sounds")
+  Hud.RollSound(it, 1); eq(#played, 1, "1: pro Gegenstand nur einmal")
+  Hud.RollSound(it, 100); eq(played[2], "569593:Master", "100: Sound")
+  Hud.RollSound({}, 50); eq(#played, 2, "andere Werte stumm")
+  env.GuildHorizonDB.settings.sound_roll100 = false
+  Hud.RollSound({}, 100); eq(#played, 2, "100: abschaltbar")
+  env.GuildHorizonDB.settings.sound_roll1 = false
+  Hud.RollSound({}, 1); eq(#played, 2, "1: abschaltbar")
+  env.GuildHorizonDB.settings.banner_sound = false
+  played = {}; Hud.Sound(); eq(#played, 0, "Erfolgs-Sound abschaltbar")
+  check(R.IsMe(ns.MyName() or "Du"), "eigener Name erkannt")
+end
+
 print(string.format("%d Pruefungen, %d fehlgeschlagen (%s)", total, failures, _VERSION))
 os.exit(failures == 0 and 0 or 1)
