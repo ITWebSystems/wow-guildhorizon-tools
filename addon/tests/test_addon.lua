@@ -1324,7 +1324,13 @@ do
   local moved = false
   f.StartMoving = function() moved = true end
   f.blocks[1].btn.scripts.OnDragStart(f.blocks[1].btn); check(moved, "Karte zieht den Feed beim Verschieben")
+  f.GetPoint = function() return "RIGHT", nil, "RIGHT", -10, -262 end   -- Client meldet nach dem Ziehen einen anderen Anker
+  f.GetRight = function() return 1800 end; f.GetBottom = function() return 120 end
+  env.UIParent.GetRight = function() return 1920 end
   f.blocks[1].btn.scripts.OnDragStop(f.blocks[1].btn)
+  local hp = env.GuildHorizonDB.hud.feed
+  eq(hp[1], "BOTTOMRIGHT", "Feed-Position wird als BOTTOMRIGHT gespeichert"); eq(hp[3], -120, "Feed: Abstand rechts"); eq(hp[4], 120, "Feed: Abstand unten")
+  f.GetPoint, f.GetRight, f.GetBottom = nil, nil, nil
   Hud.SetUnlocked(false)
   -- Rahmen: Fraktions-Schemata eigener Rahmen, alle anderen der neutrale; Bild unveraendert (nicht eingefaerbt)
   local function rollTex() for _, wd in ipairs(env.widgets) do local tx = rawget(wd, "texture"); if tx and tx:find("Media\\roll_frame_") then return wd end end end
