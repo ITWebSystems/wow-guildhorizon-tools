@@ -2548,6 +2548,15 @@ do
   local hi = P.HoldingIndex(); eq(hi[9001][1].who, "Anna", "Fundort Anna"); eq(hi[9001][1].n, 7, "Anzahl bei Anna")
   ns.UI.profs.query = "kreuz"; ns.UI.profs.open = 7001; ns.UI.RefreshProfessions()
   check(K.rows[2].title:GetText():find("2×") and K.rows[2].sub:GetText():find("Anna 7"), "Aufklappliste zeigt Material und Fundort")
+  -- Namensanfang zusammenfuehren, Haupt-/Nebenberufe, Stoebern
+  env.GuildHorizonDB.profs["Karl"] = { Schneiderei = { rank = 1, max = 300, ids = "7001", n = 1 } }
+  P.Heal("Karl Meier"); eq(env.GuildHorizonDB.profs["Karl"], nil, "Vorname-Eintrag entfernt"); check(env.GuildHorizonDB.profs["Karl Meier"].Schneiderei ~= nil, "Beruf unter vollem Namen")
+  check(P.IsSecondary("Kochkunst") and P.IsSecondary("First Aid") and not P.IsSecondary("Schneiderei"), "Nebenberufe erkannt")
+  local br = P.Browse("Verzauberkunst"); eq(#br.rows, 2, "Stoebern: zwei Rezepte, je einmal"); eq(#br.members, 1, "ein Mitglied")
+  ns.UI.profs.query = ""; ns.UI.profs.browse = "Verzauberkunst"; ns.UI.profs.open = nil; ns.UI.RefreshProfessions()
+  check(K.rows[1].title:GetText():find("Alle Berufe") and K.rows[2].title:GetText():find("Kreuzfahrer"), "Stoebern zeigt Rezepte des Berufs")
+  ns.UI.profs.browse = nil; ns.UI.RefreshProfessions()
+  check(K.rows[1].title:GetText() == "Hauptberufe", "Uebersicht mit Rubrik Hauptberufe")
   check(ns.state.lastError == nil, "ohne Addon-Fehler")
 end
 

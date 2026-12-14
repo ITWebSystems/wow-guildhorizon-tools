@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.15] – 2026-12-14
+### Hinzugefügt
+- Tests: Zusammenführen von Namensanfang/Vollname, Haupt-/Nebenberufe, Stöbern je Beruf (Addon 0.37.0).
+
 ## [0.1.14] – 2026-12-14
 ### Hinzugefügt
 - Test für Rezept-Symbole, Materialien und Fundort (Addon 0.36.0); `api-compatibility.md` um die Material-APIs ergänzt (unverified).
