@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.16] – 2026-12-14
+### Hinzugefügt
+- Test: Kategorien beim Stöbern (Addon 0.37.2).
+
 ## [0.1.15] – 2026-12-14
 ### Hinzugefügt
 - Tests: Zusammenführen von Namensanfang/Vollname, Haupt-/Nebenberufe, Stöbern je Beruf (Addon 0.37.0).

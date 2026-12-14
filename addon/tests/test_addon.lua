@@ -2490,7 +2490,8 @@ do
     IsTradeSkillLinked = function() return false end,
     GetRecipeSchematic = function(id) return { reagentSlotSchematics = { { reagents = { { itemID = 9001 } }, quantityRequired = 2 }, { reagents = { { itemID = 9002 } }, quantityRequired = 1 } } } end,
   }
-  recipes[7001].icon = 135000
+  recipes[7001].icon = 135000; recipes[7001].categoryID = 11; recipes[7002].categoryID = 12
+  env.C_TradeSkillUI.GetCategoryInfo = function(c) return { name = (c == 11) and "Teile" or "Sprengstoff" } end
   local sent = {}
   env.C_ChatInfo = env.C_ChatInfo or {}
   env.C_ChatInfo.SendAddonMessage = function(pre, msg, ch) sent[#sent + 1] = pre .. "|" .. ch .. "|" .. msg end
@@ -2554,7 +2555,8 @@ do
   check(P.IsSecondary("Kochkunst") and P.IsSecondary("First Aid") and not P.IsSecondary("Schneiderei"), "Nebenberufe erkannt")
   local br = P.Browse("Verzauberkunst"); eq(#br.rows, 2, "Stoebern: zwei Rezepte, je einmal"); eq(#br.members, 1, "ein Mitglied")
   ns.UI.profs.query = ""; ns.UI.profs.browse = "Verzauberkunst"; ns.UI.profs.open = nil; ns.UI.RefreshProfessions()
-  check(K.rows[1].title:GetText():find("Alle Berufe") and K.rows[2].title:GetText():find("Kreuzfahrer"), "Stoebern zeigt Rezepte des Berufs")
+  check(K.rows[1].title:GetText():find("Alle Berufe") and K.rows[2].title:GetText():find("Sprengstoff"), "Stoebern: Kategorie als Ueberschrift")
+  check(K.rows[3].title:GetText():find("Ruestung") or K.rows[3].title:GetText():find("Rüstung"), "Rezept unter seiner Kategorie")
   ns.UI.profs.browse = nil; ns.UI.RefreshProfessions()
   check(K.rows[1].title:GetText() == "Hauptberufe", "Uebersicht mit Rubrik Hauptberufe")
   check(ns.state.lastError == nil, "ohne Addon-Fehler")
