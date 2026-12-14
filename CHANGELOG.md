@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.17] – 2026-12-14
+### Hinzugefügt
+- Tests: Sammelberufe, Knopf „Alle Berufe“ (Addon 0.38.0).
+
 ## [0.1.16] – 2026-12-14
 ### Hinzugefügt
 - Test: Kategorien beim Stöbern (Addon 0.37.2).

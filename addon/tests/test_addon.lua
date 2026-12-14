@@ -2553,11 +2553,14 @@ do
   env.GuildHorizonDB.profs["Karl"] = { Schneiderei = { rank = 1, max = 300, ids = "7001", n = 1 } }
   P.Heal("Karl Meier"); eq(env.GuildHorizonDB.profs["Karl"], nil, "Vorname-Eintrag entfernt"); check(env.GuildHorizonDB.profs["Karl Meier"].Schneiderei ~= nil, "Beruf unter vollem Namen")
   check(P.IsSecondary("Kochkunst") and P.IsSecondary("First Aid") and not P.IsSecondary("Schneiderei"), "Nebenberufe erkannt")
+  eq(P.Kind("Kürschnerei"), "gather", "Sammelberuf"); eq(P.Kind("Bergbau"), "gather", "Bergbau"); eq(P.Kind("Kräuterkunde"), "gather", "Kraeuterkunde"); eq(P.Kind("Angeln"), "secondary", "Nebenberuf"); eq(P.Kind("Schneiderei"), "main", "Hauptberuf")
   local br = P.Browse("Verzauberkunst"); eq(#br.rows, 2, "Stoebern: zwei Rezepte, je einmal"); eq(#br.members, 1, "ein Mitglied")
   ns.UI.profs.query = ""; ns.UI.profs.browse = "Verzauberkunst"; ns.UI.profs.open = nil; ns.UI.RefreshProfessions()
   check(K.rows[1].title:GetText():find("Alle Berufe") and K.rows[2].title:GetText():find("Sprengstoff"), "Stoebern: Kategorie als Ueberschrift")
   check(K.rows[3].title:GetText():find("Ruestung") or K.rows[3].title:GetText():find("Rüstung"), "Rezept unter seiner Kategorie")
+  check(K.back:IsShown(), "Knopf Alle Berufe sichtbar beim Stoebern")
   ns.UI.profs.browse = nil; ns.UI.RefreshProfessions()
+  check(not K.back:IsShown(), "Knopf in der Uebersicht versteckt")
   check(K.rows[1].title:GetText() == "Hauptberufe", "Uebersicht mit Rubrik Hauptberufe")
   check(ns.state.lastError == nil, "ohne Addon-Fehler")
 end
