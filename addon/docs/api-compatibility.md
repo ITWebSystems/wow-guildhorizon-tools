@@ -297,4 +297,14 @@ Fehlende Funktionen → „Keine Gruppe gefunden“, kein Fehler. Skillungen sin
 | `GetNumGuildBankTabs`, `GetGuildBankTabInfo`, `QueryGuildBankTab`, `GetGuildBankItemInfo`, `GetGuildBankItemLink`, `GetCurrentGuildBankTab`, `GetGuildBankMoney` | Fächer abfragen/lesen (98 Plätze je Fach) |
 Alle Aufrufe über `ns.call` (pcall); fehlende Funktionen → leerer Reiter, kein Fehler.
 
+## 0.35.0 – Berufe (alles unverified)
+| API | Zweck |
+| --- | --- |
+| `C_TradeSkillUI.GetAllRecipeIDs`, `GetFilteredRecipeIDs`, `GetRecipeInfo(id)` (`learned`, `name`), `GetChildProfessionInfo`/`GetBaseProfessionInfo` (`professionName`, `skillLevel`, `maxSkillLevel`), `IsTradeSkillLinked`/`IsTradeSkillGuild`/`IsNPCCrafting`/`IsTradeSkillGuildMember` | eigene gelernte Rezepte lesen (Rezept-ID = Zauber-ID); verlinkte/fremde Berufsfenster werden übersprungen |
+| Rückfall alte API: `GetTradeSkillLine`, `GetNumTradeSkills`, `GetTradeSkillInfo`, `GetTradeSkillRecipeLink`, `GetCraftDisplaySkillLine`, `GetNumCrafts`, `GetCraftInfo`, `GetCraftItemLink` | falls vorhanden |
+| Ereignisse `TRADE_SKILL_SHOW`, `TRADE_SKILL_LIST_UPDATE`, `TRADE_SKILL_UPDATE`, `TRADE_SKILL_CLOSE`, `CRAFT_SHOW`, `CRAFT_UPDATE` | Berufsfenster gelesen werden |
+| `C_Spell.GetSpellName(id)`, ersatzweise `GetSpellInfo(id)` | Rezeptname fremder Rezepte, falls nicht lokal gemerkt |
+| Addon-Nachrichten Präfix `GHPRO` (GUILD): `P1|Beruf|Stufe|Max|Anzahl|Teil|Teile|ids`, `PREQ` | Rezept-IDs teilen (Einstellung „Berufe mit der Gilde teilen“) |
+Alle Aufrufe über `ns.call` (pcall); es zählen nur IDs, die der Client selbst als „gelernt“ meldet, keine mitgelieferten Rezepttabellen.
+
 > Seit Addon 0.31.0 gibt es keine Weltkarten-Markierungen und keine Weltkarten-Prüfung in `/gh probe` mehr; die Abschnitte zu `WorldMapFrame` oben sind historisch.

@@ -772,7 +772,7 @@ do
   eq(env.GuildHorizonDB.settings.kills_need_reward, nil, "Schalter 'nur mit Belohnung' gibt es nicht mehr"); eq(w.byKey.kills_need_reward, nil, "kein Schalter in den Einstellungen")
   w.btnReset:Click(); eq(env.GuildHorizonDB.ui, nil, "Fensterposition zurueckgesetzt")
   -- Info
-  UI.SelectTab(9)
+  UI.SelectTab(10)
   eq(w.apiRows[1].label:GetText(), "Kill-Meldungen im Chat", "Info: Kill-Zeile")
   eq(w.apiRows[1].value:GetText(), "noch keine gesehen", "Info: noch keine Kill-Zeile gesehen")
   eq(w.apiRows[3].value:GetText(), "keine (normal im Forever-Client)", "Info: Kampflog liefert nichts")
@@ -885,7 +885,7 @@ do
   eq(UI.themeId, "horde", "Standardschema: Horde (Rot)")
   local c = UI.COLORS
   check(c.accent[1] > 0.6 and c.accent[2] < 0.3 and c.accent[3] < 0.3, "Akzent ist Horde-Rot")
-  eq(#w.nav, 9, "Seitenleiste mit 9 Eintraegen")
+  eq(#w.nav, 10, "Seitenleiste mit 10 Eintraegen")
   eq(w.nav[2].title:GetText(), "GILDENRUHM", "Eintrag in Grossbuchstaben")
   check(w.nav[2].sub:GetText():find("Punkte"), "Untertitel zeigt Punkte")
   check(w.nav[1].sub:GetText():find("Bereit") or w.nav[1].sub:GetText():find("Snapshot"), "Untertitel zeigt Status")
@@ -1609,7 +1609,7 @@ do
   H.login(env, ns)
   env.SlashCmdList.GUILDHORIZON("show")
   local UI, w = ns.UI, ns.UI.w
-  eq(UI.NAV[5].title, "Spiele", "Rubrik Spiele an Stelle 5"); eq(UI.NAV[6].title, "Makros", "Makros an Stelle 6"); eq(UI.NAV[7].title, "Mitglieder", "Mitglieder an Stelle 7"); eq(UI.NAV[8].title, "Bank", "Bank an Stelle 8"); eq(UI.NAV[9].title, "Info", "Info bleibt letzte Rubrik")
+  eq(UI.NAV[5].title, "Spiele", "Rubrik Spiele an Stelle 5"); eq(UI.NAV[6].title, "Makros", "Makros an Stelle 6"); eq(UI.NAV[7].title, "Mitglieder", "Mitglieder an Stelle 7"); eq(UI.NAV[8].title, "Bank", "Bank an Stelle 8"); eq(UI.NAV[9].title, "Berufe", "Berufe an Stelle 9"); eq(UI.NAV[10].title, "Info", "Info bleibt letzte Rubrik")
   eq(w.nav[5].title:GetText(), "SPIELE", "Seitenleiste zeigt Spiele")
   env.SlashCmdList.GUILDHORIZON("tetris")
   check(w.pages[5]:IsShown() and UI.tab == 5, "/gh tetris oeffnet den Spiele-Reiter")
@@ -1711,7 +1711,7 @@ do
   local UI, w = ns.UI, ns.UI.w
   check(not ns.Active(), "Testcharakter ohne Gilde")
   for _, i in ipairs({ 1, 2, 3, 5, 7 }) do UI.SelectTab(i); check(w.noGuild[i]:IsShown(), "Seite " .. i .. ": Hinweiskarte 'Keine Gilde' sichtbar") end
-  for _, i in ipairs({ 4, 6, 8, 9 }) do check(w.noGuild[i] == nil, "Seite " .. i .. " (Einstellungen/Makros/Bank/Info) bleibt nutzbar") end
+  for _, i in ipairs({ 4, 6, 8, 10 }) do check(w.noGuild[i] == nil, "Seite " .. i .. " (Einstellungen/Makros/Bank/Info) bleibt nutzbar") end
   UI.Refresh()
   check(not (w.guildSub:GetText() or ""):find("Mitglieder"), "keine Mitgliederzahl ohne Gilde")
   check((w.nav[5].sub:GetText() or ""):find("ruht"), "Spiele-Eintrag: ruht")
@@ -1724,7 +1724,7 @@ do
   check(w.pages[6]:IsShown() and not w.noGuild[6], "Makros ohne Gilde nutzbar")
   check(M.cards[1].card:IsShown() and M.cards[1].orig:find("#showtooltip", 1, true), "Jaeger-Makro sichtbar")
   -- Credits
-  UI.SelectTab(9)
+  UI.SelectTab(10)
   check(w.infoView:IsShown() and not w.creditsView:IsShown(), "Info zeigt zuerst die bisherige Ansicht")
   w.infoBtns.C:Click(); check(w.creditsView:IsShown() and not w.infoView:IsShown(), "Credits-Tab")
   local ct = w.creditsText:GetText() or ""
@@ -2474,6 +2474,72 @@ do
   env.GuildHorizonDB.settings.banner_sound = false
   played = {}; Hud.Sound(); eq(#played, 0, "Erfolgs-Sound abschaltbar")
   check(R.IsMe(ns.MyName() or "Du"), "eigener Name erkannt")
+end
+
+do
+  local env, ns = fresh()
+  H.login(env, ns)
+  local P = ns.Professions
+  check(P ~= nil, "Berufe-Modul geladen")
+  -- Mock: Berufsfenster mit 3 Rezepten, 2 gelernt
+  local recipes = { [7001] = { name = "Verzauberung: Kreuzfahrer", learned = true }, [7002] = { name = "Verzauberung: Rüstung", learned = true }, [7003] = { name = "Verzauberung: Unbekannt", learned = false } }
+  env.C_TradeSkillUI = {
+    GetAllRecipeIDs = function() return { 7001, 7002, 7003 } end,
+    GetRecipeInfo = function(id) return recipes[id] end,
+    GetChildProfessionInfo = function() return { professionName = "Verzauberkunst", skillLevel = 225, maxSkillLevel = 300 } end,
+    IsTradeSkillLinked = function() return false end,
+  }
+  local sent = {}
+  env.C_ChatInfo = env.C_ChatInfo or {}
+  env.C_ChatInfo.SendAddonMessage = function(pre, msg, ch) sent[#sent + 1] = pre .. "|" .. ch .. "|" .. msg end
+  local prof, changed = P.Scan()
+  eq(prof, "Verzauberkunst", "Beruf gelesen"); check(changed, "Aenderung erkannt")
+  local mine = env.GuildHorizonDB.profs[ns.MyName()]["Verzauberkunst"]
+  eq(mine.ids, "7001,7002", "nur gelernte Rezepte gespeichert"); eq(mine.rank, 225, "Stufe gespeichert")
+  eq(env.GuildHorizonDB.recipe_names[7001], "Verzauberung: Kreuzfahrer", "Name vom Client gemerkt")
+  local _, again = P.Scan(); check(not again, "unveraendert: keine neue Aenderung")
+  -- fremdes Berufsfenster (verlinkt) wird nicht als eigenes gelesen
+  env.C_TradeSkillUI.IsTradeSkillLinked = function() return true end
+  eq(select(2, pcall(P.Scan)) == "Verzauberkunst", false, "verlinkter Beruf zaehlt nicht als eigener")
+  env.C_TradeSkillUI.IsTradeSkillLinked = function() return false end
+  -- Senden: Warteschlange, eine Nachricht je Sekunde
+  check(#P.diag.queue >= 1, "Nachricht in der Warteschlange")
+  P.Tick(ns.now() + 5); check(#sent == 1 and sent[1]:find("^GHPRO|GUILD|P1|Verzauberkunst|225|300|2|1|1|7001,7002"), "Nachricht im Format P1")
+  -- Empfangen (zwei Teile) von einem anderen Mitglied
+  P.OnAddon("GHPRO", "P1|Alchemie|300|300|3|1|2|5001,5002", "GUILD", "Anna-Realm")
+  eq(env.GuildHorizonDB.profs["Anna"], nil, "unvollstaendig: noch nicht gespeichert")
+  P.OnAddon("GHPRO", "P1|Alchemie|300|300|3|2|2|7001", "GUILD", "Anna-Realm")
+  eq(env.GuildHorizonDB.profs["Anna"]["Alchemie"].ids, "5001,5002,7001", "Teile zusammengesetzt")
+  P.OnAddon("GHPRO", "P1|Alchemie|300|300|1|1|1|abc", "GUILD", "Bob")
+  eq(env.GuildHorizonDB.profs["Bob"], nil, "ungueltige Daten verworfen")
+  P.OnAddon("GHPRO", "P1|Alchemie|300|300|1|1|1|9", "WHISPER", "Cara")
+  eq(env.GuildHorizonDB.profs["Cara"], nil, "nur Gildenkanal")
+  -- Suche
+  local r = P.Search("kreuzfahrer")
+  eq(r.kind, "recipe", "Rezeptsuche"); eq(#r.rows, 1, "ein Rezept"); eq(r.rows[1].name, "Verzauberung: Kreuzfahrer", "Rezeptname")
+  eq(#r.rows[1].who, 2, "zwei Mitglieder koennen es (du und Anna)")
+  eq(P.Search("RÜSTUNG").rows[1].name, "Verzauberung: Rüstung", "Umlaute/Gross-Klein egal"); eq(#P.Search("ruestung").rows, 1, "ue = ü")
+  local pr = P.Search("alchemie"); eq(pr.kind, "prof", "Berufssuche"); eq(pr.rows[1].who, "Anna", "Mitglied mit dem Beruf")
+  eq(P.Search("x").kind, "none", "zu kurz")
+  eq(#P.Search("gibtesnicht").rows, 0, "kein Treffer")
+  -- Abschalten
+  env.GuildHorizonDB.settings.share_professions = false
+  sent = {}; P.QueueAllOwn(); P.Tick(ns.now() + 99); local own = 0; for _, m in ipairs(sent) do if m:find("|P1|", 1, true) then own = own + 1 end end; eq(own, 0, "Teilen aus: eigene Rezepte werden nicht gesendet")
+  -- Chat-Befehl
+  local lines = {}
+  local say = ns.say; ns.say = function(m) lines[#lines + 1] = m end
+  env.SlashCmdList.GUILDHORIZONSEARCH("kreuzfahrer")
+  ns.say = say
+  check(#lines >= 1 and lines[1]:find("Kreuzfahrer") and lines[1]:find("Anna"), "/ghs nennt Rezept und Mitglied")
+  check(env.SLASH_GUILDHORIZONSEARCH1 == "/ghs", "Befehl /ghs registriert")
+  -- Reiter
+  env.SlashCmdList.GUILDHORIZON("show")
+  ns.UI.SelectTab(ns.UI.TAB_PROFS)
+  local K = ns.UI.w.profs
+  check(K and K.rows[1].btn:IsShown(), "Reiter Berufe zeigt Zeilen")
+  ns.UI.profs.query = "kreuz"; ns.UI.RefreshProfessions()
+  check(K.rows[1].title:GetText():find("Kreuzfahrer"), "Reiter: Suchergebnis")
+  check(ns.state.lastError == nil, "ohne Addon-Fehler")
 end
 
 print(string.format("%d Pruefungen, %d fehlgeschlagen (%s)", total, failures, _VERSION))

@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.13] – 2026-12-14
+### Hinzugefügt
+- Tests für Berufe (Addon 0.35.0: Lesen, Teilen, Suche, `/ghs`, Reiter), Sounds (0.34.0), Fensterposition und Würfel-Feed-Position; Doku `api-compatibility.md` und Prüfliste um Berufe ergänzt.
+
 ## [0.1.12] – 2026-12-11
 ### Hinzugefügt
 - Test: Würfel-Protokoll `roll_log` (Addon 0.33.2).
