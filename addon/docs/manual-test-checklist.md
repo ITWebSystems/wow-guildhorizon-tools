@@ -122,3 +122,4 @@ Status: **offen** – das Addon ist nur mit Mocks getestet. Ergebnisse mit Datum
 
 ## Rückmeldung
 Bitte die Ausgabe von `/gh probe`, die Ergebnisse von 4/5 und die Datei (Namen/Notizen gerne anonymisiert) als `tests/fixtures/real-*.lua` (wird nicht committet, `.gitignore`) bereitstellen – damit werden Parser, Vertrag und die Tabelle „geprüft“ abgeglichen.
+| Berufe: Treffer anklicken | Aufklappliste mit Materialien (Symbol, Menge) und „Liegt bei: …“ aus den gespeicherten Banken; Rezept-Symbole in der Trefferliste | NOT VERIFIED |

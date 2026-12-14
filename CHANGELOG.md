@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.14] – 2026-12-14
+### Hinzugefügt
+- Test für Rezept-Symbole, Materialien und Fundort (Addon 0.36.0); `api-compatibility.md` um die Material-APIs ergänzt (unverified).
+
 ## [0.1.13] – 2026-12-14
 ### Hinzugefügt
 - Tests für Berufe (Addon 0.35.0: Lesen, Teilen, Suche, `/ghs`, Reiter), Sounds (0.34.0), Fensterposition und Würfel-Feed-Position; Doku `api-compatibility.md` und Prüfliste um Berufe ergänzt.

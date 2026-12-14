@@ -308,3 +308,10 @@ Alle Aufrufe über `ns.call` (pcall); fehlende Funktionen → leerer Reiter, kei
 Alle Aufrufe über `ns.call` (pcall); es zählen nur IDs, die der Client selbst als „gelernt“ meldet, keine mitgelieferten Rezepttabellen.
 
 > Seit Addon 0.31.0 gibt es keine Weltkarten-Markierungen und keine Weltkarten-Prüfung in `/gh probe` mehr; die Abschnitte zu `WorldMapFrame` oben sind historisch.
+
+## 0.36.0 – Rezept-Details (alles unverified)
+| API | Zweck |
+| --- | --- |
+| `C_TradeSkillUI.GetRecipeSchematic(id, false)` (`reagentSlotSchematics[].reagents[1].itemID`, `.quantityRequired`) | Materialien eines Rezepts |
+| Rückfall `C_TradeSkillUI.GetRecipeNumReagents`, `GetRecipeReagentItemLink`, `GetRecipeReagentInfo` | Materialien, alte Form |
+| `C_Item.GetItemNameByID`/`GetItemInfo`, `C_Item.GetItemIconByID`/`GetItemIcon`, `C_Spell.GetSpellTexture` | Namen und Symbole |

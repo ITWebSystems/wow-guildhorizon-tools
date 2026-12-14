@@ -2488,7 +2488,9 @@ do
     GetRecipeInfo = function(id) return recipes[id] end,
     GetChildProfessionInfo = function() return { professionName = "Verzauberkunst", skillLevel = 225, maxSkillLevel = 300 } end,
     IsTradeSkillLinked = function() return false end,
+    GetRecipeSchematic = function(id) return { reagentSlotSchematics = { { reagents = { { itemID = 9001 } }, quantityRequired = 2 }, { reagents = { { itemID = 9002 } }, quantityRequired = 1 } } } end,
   }
+  recipes[7001].icon = 135000
   local sent = {}
   env.C_ChatInfo = env.C_ChatInfo or {}
   env.C_ChatInfo.SendAddonMessage = function(pre, msg, ch) sent[#sent + 1] = pre .. "|" .. ch .. "|" .. msg end
@@ -2539,6 +2541,13 @@ do
   check(K and K.rows[1].btn:IsShown(), "Reiter Berufe zeigt Zeilen")
   ns.UI.profs.query = "kreuz"; ns.UI.RefreshProfessions()
   check(K.rows[1].title:GetText():find("Kreuzfahrer"), "Reiter: Suchergebnis")
+  -- Details: Symbol, Materialien, Fundort
+  eq(env.GuildHorizonDB.recipe_info[7001].icon, 135000, "Rezept-Symbol gemerkt"); eq(env.GuildHorizonDB.recipe_info[7001].r, "9001:2,9002:1", "Materialien gemerkt")
+  local rg = P.Reagents(7001); eq(#rg, 2, "zwei Materialien"); eq(rg[1].n, 2, "Menge")
+  env.GuildHorizonDB.bank = { v = 1, guilds = {}, chars = { ["Anna-R"] = { name = "Anna", containers = { { id = 0, name = "Tasche", items = { { s = 1, l = "|cffffffff|Hitem:9001::|h[Erz]|h|r", n = 7 } } } } } } }
+  local hi = P.HoldingIndex(); eq(hi[9001][1].who, "Anna", "Fundort Anna"); eq(hi[9001][1].n, 7, "Anzahl bei Anna")
+  ns.UI.profs.query = "kreuz"; ns.UI.profs.open = 7001; ns.UI.RefreshProfessions()
+  check(K.rows[2].title:GetText():find("2×") and K.rows[2].sub:GetText():find("Anna 7"), "Aufklappliste zeigt Material und Fundort")
   check(ns.state.lastError == nil, "ohne Addon-Fehler")
 end
 
