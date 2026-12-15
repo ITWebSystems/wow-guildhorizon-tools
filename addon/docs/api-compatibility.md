@@ -316,3 +316,4 @@ Alle Aufrufe über `ns.call` (pcall); es zählen nur IDs, die der Client selbst 
 | Rückfall `C_TradeSkillUI.GetRecipeNumReagents`, `GetRecipeReagentItemLink`, `GetRecipeReagentInfo` | Materialien, alte Form |
 | `C_Item.GetItemNameByID`/`GetItemInfo`, `C_Item.GetItemIconByID`/`GetItemIcon`, `C_Spell.GetSpellTexture` | Namen und Symbole |
 | `C_TradeSkillUI.GetCategoryInfo(categoryID)` (`name`), `GetRecipeInfo(id).categoryID` | Kategorien der Rezepte (0.37.2, unverified) |
+| `C_TradeSkillUI.GetRecipeCooldown(id)` (Sekunden Rest) | Abklingzeiten (CD) eigener Rezepte, 0.39.0, unverified; Austausch per Addon-Nachricht `C1` |

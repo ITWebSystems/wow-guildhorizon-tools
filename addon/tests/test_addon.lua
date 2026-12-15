@@ -2488,6 +2488,7 @@ do
     GetRecipeInfo = function(id) return recipes[id] end,
     GetChildProfessionInfo = function() return { professionName = "Verzauberkunst", skillLevel = 225, maxSkillLevel = 300 } end,
     IsTradeSkillLinked = function() return false end,
+    GetRecipeCooldown = function(id) if id == 7001 then return 7200 end return nil end,
     GetRecipeSchematic = function(id) return { reagentSlotSchematics = { { reagents = { { itemID = 9001 } }, quantityRequired = 2 }, { reagents = { { itemID = 9002 } }, quantityRequired = 1 } } } end,
   }
   recipes[7001].icon = 135000; recipes[7001].categoryID = 11; recipes[7002].categoryID = 12
@@ -2549,6 +2550,14 @@ do
   local hi = P.HoldingIndex(); eq(hi[9001][1].who, "Anna", "Fundort Anna"); eq(hi[9001][1].n, 7, "Anzahl bei Anna")
   ns.UI.profs.query = "kreuz"; ns.UI.profs.open = 7001; ns.UI.RefreshProfessions()
   check(K.rows[2].title:GetText():find("2×") and K.rows[2].sub:GetText():find("Anna 7"), "Aufklappliste zeigt Material und Fundort")
+  -- Abklingzeit (CD)
+  P.Scan()
+  local left = P.CooldownLeft(ns.MyName(), 7001); check(left and left > 7000 and left <= 7200, "eigene Abklingzeit gelesen")
+  eq(P.FormatLeft(7200), "2 Std 0 Min", "Zeitformat"); eq(P.FormatLeft(90000), "1 T 1 Std", "Zeitformat Tage")
+  P.OnAddon("GHPRO", "C1|7001:" .. (ns.now() + 3600), "GUILD", "Anna-Realm")
+  check(P.CooldownLeft("Anna", 7001), "Abklingzeit von Anna empfangen"); P.OnAddon("GHPRO", "C1|7001:5", "GUILD", "Anna-Realm"); eq(P.CooldownLeft("Anna", 7001), nil, "abgelaufene verworfen")
+  ns.UI.profs.query = "kreuz"; ns.UI.profs.browse = nil; ns.UI.RefreshProfessions()
+  check(K.rows[1].sub:GetText():find("CD:"), "CD in der Trefferzeile")
   -- Namensanfang zusammenfuehren, Haupt-/Nebenberufe, Stoebern
   env.GuildHorizonDB.profs["Karl"] = { Schneiderei = { rank = 1, max = 300, ids = "7001", n = 1 } }
   P.Heal("Karl Meier"); eq(env.GuildHorizonDB.profs["Karl"], nil, "Vorname-Eintrag entfernt"); check(env.GuildHorizonDB.profs["Karl Meier"].Schneiderei ~= nil, "Beruf unter vollem Namen")

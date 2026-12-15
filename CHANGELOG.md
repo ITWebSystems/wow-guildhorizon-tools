@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.18] – 2026-12-15
+### Hinzugefügt
+- Tests: Abklingzeiten (Addon 0.39.0).
+
 ## [0.1.17] – 2026-12-14
 ### Hinzugefügt
 - Tests: Sammelberufe, Knopf „Alle Berufe“ (Addon 0.38.0).
