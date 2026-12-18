@@ -2280,6 +2280,8 @@ do
   check(K.cells[1]:IsShown() and not K.cells[2]:IsShown(), "Suche filtert")
   env.SlashCmdList.GUILDHORIZON("bank gilde"); eq(UI.bank.src, "guild", "/gh bank gilde")
   -- 0.27.0: zweiter Charakter, Aufklappliste, charakterweite Suche
+  env.GuildHorizonDB.bank.chars["Mila-Realm"] = { name = "Mila", at = 5, containers = {} }; env.GuildHorizonDB.bank.chars["Mila Kuhhnis-Realm"] = { name = "Mila Kuhhnis", at = 3, containers = {} }
+  ns.Bank.Heal(); eq(env.GuildHorizonDB.bank.chars["Mila-Realm"], nil, "Bank: Vorname-Eintrag zusammengefuehrt"); eq(env.GuildHorizonDB.bank.chars["Mila Kuhhnis-Realm"].at, 5, "Bank: neuerer Stand gewinnt"); env.GuildHorizonDB.bank.chars["Mila Kuhhnis-Realm"] = nil
   env.GuildHorizonDB.bank.chars["Zweit-Realm"] = { name = "Zweit", at = ns.now(), containers = { { id = -1, name = "Bank", items = { { s = 1, l = lnk(300, "Mana-Kristall"), n = 3, i = "Z1" } } } } }
   K.edit:SetText(""); K.edit.scripts.OnTextChanged(K.edit, true)
   UI.BankSelect("personal"); UI.RefreshBank()
@@ -2562,7 +2564,7 @@ do
   env.GuildHorizonDB.profs["Karl"] = { Schneiderei = { rank = 1, max = 300, ids = "7001", n = 1 } }
   P.Heal("Karl Meier"); eq(env.GuildHorizonDB.profs["Karl"], nil, "Vorname-Eintrag entfernt"); check(env.GuildHorizonDB.profs["Karl Meier"].Schneiderei ~= nil, "Beruf unter vollem Namen")
   check(P.IsSecondary("Kochkunst") and P.IsSecondary("First Aid") and not P.IsSecondary("Schneiderei"), "Nebenberufe erkannt")
-  eq(P.Kind("Kürschnerei"), "gather", "Sammelberuf"); eq(P.Kind("Bergbau"), "gather", "Bergbau"); eq(P.Kind("Kräuterkunde"), "gather", "Kraeuterkunde"); eq(P.Kind("Angeln"), "secondary", "Nebenberuf"); eq(P.Kind("Schneiderei"), "main", "Hauptberuf")
+  eq(P.Kind("Kürschnerei"), "gather", "Sammelberuf"); eq(P.Kind("Bergbau"), "gather", "Bergbau"); eq(P.Kind("Kräuterkunde"), "gather", "Kraeuterkunde"); eq(P.Kind("Angeln"), "secondary", "Nebenberuf"); eq(P.Kind("Schneiderei"), "main", "Hauptberuf"); eq(P.Kind("Gifte"), "class", "Gifte klassenspezifisch")
   local br = P.Browse("Verzauberkunst"); eq(#br.rows, 2, "Stoebern: zwei Rezepte, je einmal"); eq(#br.members, 1, "ein Mitglied")
   ns.UI.profs.query = ""; ns.UI.profs.browse = "Verzauberkunst"; ns.UI.profs.open = nil; ns.UI.RefreshProfessions()
   check(K.rows[1].title:GetText():find("Alle Berufe") and K.rows[2].title:GetText():find("Sprengstoff"), "Stoebern: Kategorie als Ueberschrift")

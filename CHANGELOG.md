@@ -2,6 +2,10 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionierung nach SemVer.
 
+## [0.1.19] – 2026-12-18
+### Hinzugefügt
+- Test: Bank-Charaktere unter Vorname/Vollname zusammengeführt (Addon 0.39.3).
+
 ## [0.1.18] – 2026-12-15
 ### Hinzugefügt
 - Tests: Abklingzeiten (Addon 0.39.0).
